@@ -1,6 +1,17 @@
 # Amazon Echoで動作するリモコンをつくってみる
+Linuxのオープンソース赤外線リモコンスイートを使用して、Amazon Echoから操作できる学習リモコンを作ります。
 
 ## リモコンハードウェア
+Raspberry Pi Zero W の GPIOに、赤外線LEDと赤外線リモコン受信モジュールを接続します。
+
+赤外線リモコンモジュール：　[OSRB38C9AA](http://akizukidenshi.com/catalog/g/gI-04659/)
+
+赤外線LED：[OSI5LA5113A](http://akizukidenshi.com/catalog/g/gI-12612/)
+
+Raspberry Pi Zero W の GPIOでLEDをドライブしますが、GPIOの最大出力電流は16mAで、LEDに十分な電流を供給できないため、
+トランジスタを使用して+5V電源からLEDの電流を供給します。
+
+NPNトランジスタ：[2SC1815GR 60V 150mA](http://akizukidenshi.com/catalog/g/gI-00881/)
 
 ## Raspbian Stretchのインストール
 
@@ -13,5 +24,3 @@
     
     # Uncomment this to enable the lirc-rpi module
     dtoverlay=lirc-rpi:gpio_out_pin=17,gpio_in_pin=18,gpio_in_pull=up
-
-
